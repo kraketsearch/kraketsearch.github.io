@@ -55,7 +55,7 @@
 <div class="search-container">
     <img src="logo.png" alt="Kraket Logo">
     <br>
-    <input type="text" id="query" placeholder="Suchbegriff eingeben...">
+    <input type="text" id="query" placeholder="Suchbegriff eingeben..." onkeydown="if(event.key==='Enter'){searchGoogle();}">
     <br>
     <button onclick="searchGoogle()">🔍 Suche</button>
 </div>
@@ -67,8 +67,8 @@ function searchGoogle() {
         alert('Bitte Suchbegriff eingeben!');
         return;
     }
-    const url = 'https://www.google.com/search?q=' + encodeURIComponent(query);
-    window.open(url, '_blank'); // Öffnet Google-Suche in neuem Tab
+    // Weiterleitung direkt auf Google
+    window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
 }
 </script>
 </body>
