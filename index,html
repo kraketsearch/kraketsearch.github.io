@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kraket Suche</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        color: #fff;
+    }
+    .search-container {
+        background: rgba(0,0,0,0.6);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 350px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .search-container img {
+        width: 80px;
+        margin-bottom: 20px;
+    }
+    input[type="text"] {
+        width: 80%;
+        padding: 12px 15px;
+        font-size: 16px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+        margin-bottom: 15px;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        background-color: #4285F4;
+        color: white;
+        transition: transform 0.2s;
+    }
+    button:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+<div class="search-container">
+    <img src="logo.png" alt="Kraket Logo">
+    <br>
+    <input type="text" id="query" placeholder="Suchbegriff eingeben...">
+    <br>
+    <button onclick="searchGoogle()">🔍 Suche</button>
+</div>
+
+<script>
+function searchGoogle() {
+    const query = document.getElementById('query').value.trim();
+    if (!query) {
+        alert('Bitte Suchbegriff eingeben!');
+        return;
+    }
+    const url = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+    window.open(url, '_blank'); // Öffnet Google-Suche in neuem Tab
+}
+</script>
+</body>
+</html>
